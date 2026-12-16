@@ -1,13 +1,60 @@
-# Coordinated breaking release: declared label targets
+# Treetop migration guide
+
+## December 2026 security updates
+
+1. Upgrade the CLI to 0.3.2. Treat correlation IDs as opaque UUIDs. Check log access
+   and remove sensitive entries from the saved history file shown by `show` with the REPL closed.
+   Rotate exposed upload tokens. For REST-generated upload tokens, restart each affected
+   instance and protect the startup logs that deliver the replacement token.
+2. Use Python SDK 0.2.0 with an absolute HTTP(S) URL without credentials, query or fragment.
+   Use a printable ASCII token without leading or trailing whitespace.
+   Use HTTPS outside localhost and loopback. For isolated plaintext tests only, explicitly
+   set `danger_allow_insecure_uploads=True`. Rotate tokens sent over untrusted HTTP.
+3. Pin Core 0.5.0 for embedded evaluation. Review optional data in Cedar conditions.
+   Supply required attributes and handle missing values explicitly with `has`.
+   A policy error now prevents an allow. Never authorize a failed evaluation.
+4. Rebuild format 2 sources with Bundle CLI 0.6.0 or Bundle Action v6 and re-sign the new archives.
+   Do not edit signed metadata. Use single-line binary directories. The Action omits
+   its download token, `GH_TOKEN` and `GITHUB_TOKEN` when starting the CLI or archive
+   extractor. Run authenticated setup outside custom executables.
+5. Deploy REST 0.5.0 with the new archives. Retain old archives for rollback.
+   Return HTTP 200 with complete content within 60 seconds or HTTP 304 for unchanged
+   conditional requests. Serve independent policy, label
+   and schema files as UTF-8 within `TREETOP_MAX_REQUEST_SIZE` (10 MiB by default).
+   Increasing it also permits larger incoming requests. Consult configuration for full
+   source URLs and rotate credentials exposed through old metadata or logs.
+6. Require a successful item and an Allow decision in both brief and detailed responses.
+   HTTP 200 alone does not establish permission. The JSON shape is unchanged.
+
+### HTTP testing
+
+Use HTTPS for production credentials. Local HTTP remains available for
+localhost and loopback IP addresses. For isolated tests with a non-loopback
+server, explicitly opt in and use disposable credentials. The following
+settings do not encrypt traffic.
+
+| Client | Explicit test setting |
+| --- | --- |
+| CLI | `--danger-allow-insecure-uploads` |
+| Python SDK | `danger_allow_insecure_uploads=True` |
+| Rust SDK | `.danger_allow_insecure_uploads(true)` |
+| Go SDK | `DangerouslyAllowInsecureUploads` for uploads and `DangerouslyAllowInsecureAccessToken` for access tokens |
+
+Workbench requires HTTPS for authenticated non-loopback requests.
+
+### Changes on main pending release
+
+- Rust SDK and Workbench require nonblank version hashes, load timestamps and
+  permit identifiers. Update fixtures and custom server responses.
+- Use a Go SDK base URL with a hostname and return valid UTF-8 JSON.
+  Rebuild with Go 1.26.12 or later on the 1.26 line, or 1.27.5 or later.
+- Point Workbench profiles at the final endpoint. Authenticated requests
+  reject redirects. Error details retain only numeric source locations.
+
+## September 2026 declared label targets
 
 Released 2026-09-06 after coordinated review and verification. This document is
 the organization announcement, breaking migration guide, and upgrade order.
-For the [December 2026 releases](DEPENDENCIES.md#december-2026-release-set),
-keep the format 2 manifests and declared label targets. Rebuild archives with
-Bundle CLI 0.5.0 or Bundle Action v5 and re-sign them before deploying REST 0.4.0.
-The server requires Bundle 0.5.0, Core 0.4.1 and Cedar 4.15.0. The HTTP wire
-format is unchanged. Go users must rebuild with Go 1.26.12 or later on the
-1.26 line, or 1.27.5 or later.
 
 Early Treetop releases prioritize correctness over compatibility across every
 repository. Breaking changes must be intentional, tested, announced, and supplied

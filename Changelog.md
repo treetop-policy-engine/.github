@@ -2,6 +2,9 @@
 
 ## 2026-12-16
 
+- Document the [security updates](DEPENDENCIES.md#december-2026-security-updates),
+  exact generator versions, token rotation, optional HTTP testing, rollout order
+  and response validation changes across all nine software repositories.
 - Record the [nine December releases](DEPENDENCIES.md#december-2026-release-set),
   signed tags, dependency reviews, image digest and toolchain requirements.
 - Rebuild and re-sign archives with Bundle CLI 0.5.0 before deploying REST

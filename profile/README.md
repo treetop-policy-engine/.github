@@ -25,12 +25,16 @@ updates, published artifacts, and upgrade order.
 
 ## Current coordinated releases
 
-Core 0.4.1 and Bundle 0.5.0 use Cedar 4.15.0. Before deploying REST 0.4.0, rebuild
-and re-sign policy archives with Bundle CLI 0.5.0 or Bundle Action v5.
+Core 0.5.0 and REST 0.5.0 reject an allow if any policy failed to evaluate.
+Before deploying REST, rebuild format 2 archives with Bundle CLI 0.6.0 or
+Bundle Action v6 and re-sign them.
 
-Rust SDK 0.2.2, Python SDK 0.1.3, Go SDK 0.5.0 and Workbench 0.2.2 target
-REST 0.4.0. CLI 0.3.1 uses Rust SDK 0.2.2 and requires Rust 1.95.0 for source
-builds. [Release downloads, immutable pins, and migration notes](../DEPENDENCIES.md).
+Upgrade to CLI 0.3.2 and Python SDK 0.2.0 for upload credential protection.
+Rotate tokens exposed through earlier command logs, history or untrusted HTTP.
+The Rust SDK, Go SDK and Workbench have additional response checks on
+`main`. Their published versions remain 0.2.2, 0.5.0 and 0.2.2 respectively.
+The HTTP decision shape is unchanged. See the
+[release downloads, immutable pins, and migration notes](../DEPENDENCIES.md).
 
 ## Projects
 
@@ -46,7 +50,7 @@ client integrations, and operator tooling.
 | [treetop-cli](https://github.com/treetop-policy-engine/treetop-cli) | Command-line client and interactive REPL | [native archives and checksums](https://github.com/treetop-policy-engine/treetop-cli/releases/latest) |
 | [treetop-frontend](https://github.com/treetop-policy-engine/treetop-frontend) | Browser workbench for policies, requests, and metrics | [static archive and checksum](https://github.com/treetop-policy-engine/treetop-frontend/releases/latest) · [container](https://github.com/treetop-policy-engine/treetop-frontend/pkgs/container/treetop-frontend) |
 | [treetop-bundle](https://github.com/treetop-policy-engine/treetop-bundle) | Deterministic, optionally signed Cedar policy bundles | [crate](https://crates.io/crates/treetop-bundle) · [docs](https://docs.rs/treetop-bundle) · [CLI archives](https://github.com/treetop-policy-engine/treetop-bundle/releases/latest) |
-| [treetop-bundle-action](https://github.com/treetop-policy-engine/treetop-bundle-action) | Policy validation and bundle builds in GitHub Actions | [v5.0.0](https://github.com/treetop-policy-engine/treetop-bundle-action/releases/tag/v5.0.0) · [releases](https://github.com/treetop-policy-engine/treetop-bundle-action/releases) |
+| [treetop-bundle-action](https://github.com/treetop-policy-engine/treetop-bundle-action) | Policy validation and bundle builds in GitHub Actions | [v6.0.0](https://github.com/treetop-policy-engine/treetop-bundle-action/releases/tag/v6.0.0) · [releases](https://github.com/treetop-policy-engine/treetop-bundle-action/releases) |
 | [treetop-core](https://github.com/treetop-policy-engine/treetop-core) | Rust engine underlying Treetop REST, also available for in-process deployments | [crate](https://crates.io/crates/treetop-core) · [docs](https://docs.rs/treetop-core) |
 
 ## Release artifacts
@@ -58,27 +62,28 @@ client integrations, and operator tooling.
 | Bundle CLI | Linux x86-64 and ARM64 musl, Apple-silicon macOS, and Windows x86-64 archives with `SHA256SUMS` |
 | Workbench | Versioned static-site archive with a SHA-256 checksum; Linux AMD64 and ARM64 container image |
 | Libraries and clients | Rust crates, Python on PyPI, and versioned Go modules |
-| Bundle Action | Versioned GitHub Action v5.0.0 with the v5 major tag |
+| Bundle Action | Versioned GitHub Action v6.0.0 with the v6 major tag |
 
 ## Quick start
 
-Run the server:
+Run the Linux AMD64 image on loopback. On ARM64, enable AMD64 emulation or
+use the native Linux ARM64 archive linked above.
 
 ```bash
-docker run --rm --publish 9999:9999 \
+docker run --rm --platform linux/amd64 --publish 127.0.0.1:9999:9999 \
   --env TREETOP_LISTEN=0.0.0.0 \
-  ghcr.io/treetop-policy-engine/treetop-rest:latest
+  ghcr.io/treetop-policy-engine/treetop-rest@sha256:878093778e030a8e8a49b25e9cfbfa33fde840120b2aa6aec8c0c926283786da
 ```
 
-Then check process liveness:
+Check that the process is running.
 
 ```bash
 curl http://127.0.0.1:9999/livez
 ```
 
-Bundle Action v5 downloads and verifies Bundle CLI 0.5.0. Pin the release
-commit `6a0bb2507d483551a40a69771277646edbd7f2cc` in protected workflows.
-[Bundle Action v5 migration](https://github.com/treetop-policy-engine/treetop-bundle-action/blob/v5.0.0/MIGRATION.md).
+Bundle Action v6 downloads and verifies Bundle CLI 0.6.0. Pin the release
+commit `d630387a7c48ad9c16c508aa7b3df9eb2eedd82f` in protected workflows.
+[Bundle Action v6 migration](https://github.com/treetop-policy-engine/treetop-bundle-action/blob/v6.0.0/MIGRATION.md).
 
 Project-specific documentation, examples, current contracts, and release notes live in
 each repository.
