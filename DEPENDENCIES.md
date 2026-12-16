@@ -1,5 +1,36 @@
 # Coordinated releases
 
+## December 2026 security updates
+
+Follow the [migration guide](MIGRATION.md#december-2026-security-updates)
+before upgrading. The table links the reviewed fixes to their squash commits.
+Six signed release tags include these changes. The three projects marked
+"main only" have unreleased changes available from source.
+
+| Project | Availability | Review | Commit | What changed |
+| --- | --- | --- | --- | --- |
+| Core | [0.5.0](https://github.com/treetop-policy-engine/treetop-core/releases/tag/v0.5.0) | [#99](https://github.com/treetop-policy-engine/treetop-core/pull/99) | [`a2ebb92fb467`](https://github.com/treetop-policy-engine/treetop-core/commit/a2ebb92fb4676b1e5671b3cf7d9127dbdd88fcad) | Reject allows accompanied by evaluation errors |
+| Bundle | [0.6.0](https://github.com/treetop-policy-engine/treetop-bundle/releases/tag/v0.6.0) | [#16](https://github.com/treetop-policy-engine/treetop-bundle/pull/16) | [`bb1f62da67ec`](https://github.com/treetop-policy-engine/treetop-bundle/commit/bb1f62da67ec7d7f16abf0d288a4d1b0fd32cca3) | Carry Core checks through prepared engines and sessions |
+| Bundle Action | [6.0.0](https://github.com/treetop-policy-engine/treetop-bundle-action/releases/tag/v6.0.0) | [#23](https://github.com/treetop-policy-engine/treetop-bundle-action/pull/23) | [`d630387a7c48`](https://github.com/treetop-policy-engine/treetop-bundle-action/commit/d630387a7c48ad9c16c508aa7b3df9eb2eedd82f) | Isolate download credentials and use Bundle CLI 0.6.0 |
+| REST | [0.5.0](https://github.com/treetop-policy-engine/treetop-rest/releases/tag/v0.5.0) | [#127](https://github.com/treetop-policy-engine/treetop-rest/pull/127), [#128](https://github.com/treetop-policy-engine/treetop-rest/pull/128), [#129](https://github.com/treetop-policy-engine/treetop-rest/pull/129) | [`1c9613f5a5b4`](https://github.com/treetop-policy-engine/treetop-rest/commit/1c9613f5a5b43f0a94d6e7036fe3b13f3e4cd82f) | Reject incomplete allows and validate remote refreshes before caching |
+| CLI | [0.3.2](https://github.com/treetop-policy-engine/treetop-cli/releases/tag/v0.3.2) | [#27](https://github.com/treetop-policy-engine/treetop-cli/pull/27) | [`d356391663b1`](https://github.com/treetop-policy-engine/treetop-cli/commit/d356391663b1d3beaeb1c5f15376fea07807bd75) | Remove command arguments from correlation IDs and skip sensitive history |
+| Python SDK | [0.2.0](https://github.com/treetop-policy-engine/treetop-client-python/releases/tag/v0.2.0) | [#29](https://github.com/treetop-policy-engine/treetop-client-python/pull/29) | [`441b8289f99b`](https://github.com/treetop-policy-engine/treetop-client-python/commit/441b8289f99bba0101fd2cb554e37bcec4fa58a3) | Restrict plaintext token uploads by default |
+| Rust SDK | main only | [#27](https://github.com/treetop-policy-engine/treetop-client/pull/27) | [`053e5569b943`](https://github.com/treetop-policy-engine/treetop-client/commit/053e5569b943bfecd736447598c17fbc8d5a9d7e) | Reject incomplete version and permit metadata |
+| Go SDK | main only | [#12](https://github.com/treetop-policy-engine/treetop-client-go/pull/12) | [`a9b4602f58ac`](https://github.com/treetop-policy-engine/treetop-client-go/commit/a9b4602f58ac57a6c27b996087b617f26f698dc8) | Reject invalid UTF-8 responses and redact URL errors |
+| Workbench | main only | [#12](https://github.com/treetop-policy-engine/treetop-frontend/pull/12) | [`d8cdffc44be4`](https://github.com/treetop-policy-engine/treetop-frontend/commit/d8cdffc44be45fdf635e3515319f94d51f02c066) | Reject authenticated redirects and validate errors and decisions |
+
+Pin Bundle Action to the commit above. Build and sign format 2 archives
+with Bundle CLI 0.6.0, Core 0.5.0 and Cedar 4.15.0 before starting REST
+0.5.0. The server compares all three versions exactly.
+
+The Go, Python and Rust SDK integration tests passed against the REST 0.5.0
+Linux AMD64 image below. The test harness used loopback ports and expected
+REST 0.5.0 and Core 0.5.0. The repositories retain their previous CI pins.
+
+```text
+ghcr.io/treetop-policy-engine/treetop-rest@sha256:878093778e030a8e8a49b25e9cfbfa33fde840120b2aa6aec8c0c926283786da
+```
+
 ## December 2026 release set
 
 The signed tags below identify the releases for the REST 0.4.0 contract.
