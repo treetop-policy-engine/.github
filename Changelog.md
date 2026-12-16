@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-16
+
+- Record the [nine December releases](DEPENDENCIES.md#december-2026-release-set),
+  signed tags, dependency reviews, image digest and toolchain requirements.
+- Rebuild and re-sign archives with Bundle CLI 0.5.0 before deploying REST
+  0.4.0. Bundle Action v5 selects that CLI.
+- Pin setup-node 7.2.0 for documentation checks.
+
 ## 2026-11-25
 
 - Publish the nine coordinated releases. The [release catalog](DEPENDENCIES.md)

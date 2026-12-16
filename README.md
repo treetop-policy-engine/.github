@@ -72,11 +72,11 @@ updates, published artifacts, and upgrade order.
 
 ## Current coordinated releases
 
-Core and Bundle 0.4.0 use Cedar 4.15.0. Before deploying REST 0.3.0, rebuild
-and re-sign policy archives with Bundle CLI 0.4.0 or Bundle Action v4.
+Core 0.4.1 and Bundle 0.5.0 use Cedar 4.15.0. Before deploying REST 0.4.0, rebuild
+and re-sign policy archives with Bundle CLI 0.5.0 or Bundle Action v5.
 
-Rust SDK 0.2.1, Python SDK 0.1.2, Go SDK 0.4.0 and Workbench 0.2.1 target
-REST 0.3.0. CLI 0.3.0 uses Rust SDK 0.2.1 and requires Rust 1.95.0 for source
+Rust SDK 0.2.2, Python SDK 0.1.3, Go SDK 0.5.0 and Workbench 0.2.2 target
+REST 0.4.0. CLI 0.3.1 uses Rust SDK 0.2.2 and requires Rust 1.95.0 for source
 builds. [Release downloads, immutable pins, and migration notes](DEPENDENCIES.md).
 
 ## Projects

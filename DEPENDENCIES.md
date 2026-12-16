@@ -1,5 +1,56 @@
 # Coordinated releases
 
+## December 2026 release set
+
+The signed tags below identify the releases for the REST 0.4.0 contract.
+
+| Project | Release | Maintenance and release PRs | Release commit | Distribution |
+| --- | --- | --- | --- | --- |
+| Core | [0.4.1](https://github.com/treetop-policy-engine/treetop-core/releases/tag/v0.4.1) | [#98](https://github.com/treetop-policy-engine/treetop-core/pull/98) | [`18e7577285b2`](https://github.com/treetop-policy-engine/treetop-core/commit/18e7577285b211da7c84ef436bcfa8582be25837) | Rust crate with Cedar 4.15.0 |
+| Bundle | [0.5.0](https://github.com/treetop-policy-engine/treetop-bundle/releases/tag/v0.5.0) | [#15](https://github.com/treetop-policy-engine/treetop-bundle/pull/15) | [`f0836a675799`](https://github.com/treetop-policy-engine/treetop-bundle/commit/f0836a675799256eb2358bd790a860a24998f4ec) | Rust crate and native CLI archives with checksums |
+| Bundle Action | [5.0.0](https://github.com/treetop-policy-engine/treetop-bundle-action/releases/tag/v5.0.0) | [#21](https://github.com/treetop-policy-engine/treetop-bundle-action/pull/21), [#22](https://github.com/treetop-policy-engine/treetop-bundle-action/pull/22) | [`6a0bb2507d48`](https://github.com/treetop-policy-engine/treetop-bundle-action/commit/6a0bb2507d483551a40a69771277646edbd7f2cc) | Action v5 with Bundle CLI 0.5.0 |
+| REST | [0.4.0](https://github.com/treetop-policy-engine/treetop-rest/releases/tag/v0.4.0) | [#125](https://github.com/treetop-policy-engine/treetop-rest/pull/125), [#126](https://github.com/treetop-policy-engine/treetop-rest/pull/126) | [`2d7e0ca54b76`](https://github.com/treetop-policy-engine/treetop-rest/commit/2d7e0ca54b76281b84313919b7d203ff92e3589c) | Linux server archives and GHCR image |
+| Rust SDK | [0.2.2](https://github.com/treetop-policy-engine/treetop-client/releases/tag/v0.2.2) | [#23](https://github.com/treetop-policy-engine/treetop-client/pull/23), [#24](https://github.com/treetop-policy-engine/treetop-client/pull/24), [#26](https://github.com/treetop-policy-engine/treetop-client/pull/26), [#25](https://github.com/treetop-policy-engine/treetop-client/pull/25) | [`864d0af88873`](https://github.com/treetop-policy-engine/treetop-client/commit/864d0af88873f31b0d9a0578a2a7a45c4ad8de7c) | Rust crate for Rust 1.93.1 or later |
+| Python SDK | [0.1.3](https://github.com/treetop-policy-engine/treetop-client-python/releases/tag/v0.1.3) | [#27](https://github.com/treetop-policy-engine/treetop-client-python/pull/27), [#28](https://github.com/treetop-policy-engine/treetop-client-python/pull/28) | [`5cb146a99157`](https://github.com/treetop-policy-engine/treetop-client-python/commit/5cb146a991573c7dbd60fa5e8f0d9606f63e75ef) | PyPI wheel and source distribution for Python 3.12 or later |
+| Go SDK | [0.5.0](https://github.com/treetop-policy-engine/treetop-client-go/releases/tag/v0.5.0) | [#10](https://github.com/treetop-policy-engine/treetop-client-go/pull/10), [#11](https://github.com/treetop-policy-engine/treetop-client-go/pull/11) | [`b7633e9d776f`](https://github.com/treetop-policy-engine/treetop-client-go/commit/b7633e9d776f47236bda08881d87f140b82ff3c5) | Go module with updated standard library requirements |
+| CLI | [0.3.1](https://github.com/treetop-policy-engine/treetop-cli/releases/tag/v0.3.1) | [#24](https://github.com/treetop-policy-engine/treetop-cli/pull/24), [#25](https://github.com/treetop-policy-engine/treetop-cli/pull/25), [#26](https://github.com/treetop-policy-engine/treetop-cli/pull/26) | [`53c421ffe653`](https://github.com/treetop-policy-engine/treetop-cli/commit/53c421ffe6536d2935d62dd65bd430f6679d1cc9) | Native archives with checksums, using Rust SDK 0.2.2 |
+| Workbench | [0.2.2](https://github.com/treetop-policy-engine/treetop-frontend/releases/tag/v0.2.2) | [#11](https://github.com/treetop-policy-engine/treetop-frontend/pull/11) | [`3b5de0803fd5`](https://github.com/treetop-policy-engine/treetop-frontend/commit/3b5de0803fd5b1730363737c033782d4d50f2011) | Static distribution and container |
+
+### Upgrade to REST 0.4.0
+
+1. Upgrade to Core 0.4.1 and Bundle 0.5.0. Keep Cedar pinned to 4.15.0.
+2. Rebuild archives from format 2 source manifests with Bundle CLI 0.5.0
+   and re-sign them. Bundle Action v5 uses that CLI. Pin workflows to
+   `6a0bb2507d483551a40a69771277646edbd7f2cc`. Existing v4 tags retain the
+   CLI 0.4.0 default.
+3. Deploy REST 0.4.0. It checks the exact generator versions. Label syntax,
+   HTTP request and decision formats are unchanged.
+4. Upgrade the SDKs and Workbench. The CLI uses Rust SDK 0.2.2 and requires
+   Rust 1.95.0 or later for source builds.
+
+The SDKs and CLI verify the server image by digest. Workbench pins the same
+release commit for API generation, live tests and demos.
+
+```text
+ghcr.io/treetop-policy-engine/treetop-rest@sha256:108f8628ea56de9f37ccc740251af358fcc4b4d32f55898630d83380fdff8f17
+```
+
+### Dependency notes
+
+- Build the Go module with Go 1.26.12 or later on the 1.26 line, or Go
+  1.27.5 or later. Rebuild applications for the December standard library fixes.
+- Python supports HTTPX 0.29 for live requests. Mock tests use HTTPX 0.28.1
+  for pytest-httpx 0.36.2.
+- Workbench retains TypeScript 5.9.3 to satisfy openapi-typescript 7.13.0.
+  The updated npm lockfile resolves the cross-spawn and minimatch advisories.
+- Cedar 4.15.0 still depends on Chrono. The existing maintenance notice
+  exception remains scoped to RUSTSEC-2026-0543.
+- Bundle keeps its Zlib license exception limited to foldhash 0.2.0.
+  The cargo-deny update changes how the version is written in the policy.
+- REST measures the disabled admission check on a borrowed configuration.
+  [Benchmark notes](https://github.com/treetop-policy-engine/treetop-rest/blob/v0.4.0/docs/performance.md#disabled-access-control-benchmark)
+  explain the new baseline. The regression threshold remains 8%.
+
 ## November 2026 release set
 
 The published versions below share the REST 0.3.0 contract. Each signed tag identifies

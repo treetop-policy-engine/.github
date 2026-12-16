@@ -2,8 +2,12 @@
 
 Released 2026-09-06 after coordinated review and verification. This document is
 the organization announcement, breaking migration guide, and upgrade order.
-For the published Core/Bundle 0.4.0 release set, current client versions, and
-required archive/toolchain upgrades, see the [current release notes](DEPENDENCIES.md).
+For the [December 2026 releases](DEPENDENCIES.md#december-2026-release-set),
+keep the format 2 manifests and declared label targets. Rebuild archives with
+Bundle CLI 0.5.0 or Bundle Action v5 and re-sign them before deploying REST 0.4.0.
+The server requires Bundle 0.5.0, Core 0.4.1 and Cedar 4.15.0. The HTTP wire
+format is unchanged. Go users must rebuild with Go 1.26.12 or later on the
+1.26 line, or 1.27.5 or later.
 
 Early Treetop releases prioritize correctness over compatibility across every
 repository. Breaking changes must be intentional, tested, announced, and supplied
