@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-26
+
+- Document [REST 0.6.0 and the project review](DEPENDENCIES.md#rest-060-and-the-project-review).
+  Authorization waits for every configured remote source. Proxies must
+  forward exactly one upload token.
+- Separate the server release from changes available on `main` in the other
+  eight repositories. Follow the [migration guide](MIGRATION.md#rest-060-and-the-project-review)
+  for policy IDs, client validation, uploads and Action summaries.
+
 ## 2026-12-16
 
 - Document the [security updates](DEPENDENCIES.md#december-2026-security-updates),

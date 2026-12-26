@@ -1,5 +1,35 @@
 # Coordinated releases
 
+## REST 0.6.0 and the project review
+
+The [migration guide](MIGRATION.md#rest-060-and-the-project-review) covers the
+startup fix, upgrade order and breaking changes. Only REST has a new release.
+The remaining rows point to reviewed source commits on `main`.
+
+| Project | Availability | Review | Commit | What changed |
+| --- | --- | --- | --- | --- |
+| REST | [0.6.0](https://github.com/treetop-policy-engine/treetop-rest/releases/tag/v0.6.0) | [#133](https://github.com/treetop-policy-engine/treetop-rest/pull/133), [#134](https://github.com/treetop-policy-engine/treetop-rest/pull/134) | [`475064072650`](https://github.com/treetop-policy-engine/treetop-rest/commit/47506407265088168ccdf71fb44ca85245c2545e) | Wait for all configured sources, reject duplicate upload tokens and treat unsolicited bundle 304s as refresh failures |
+| Core | main only | [#102](https://github.com/treetop-policy-engine/treetop-core/pull/102) | [`85810a163e19`](https://github.com/treetop-policy-engine/treetop-core/commit/85810a163e1930cf6c44d036d37d9cbe883ba5c3) | Use a Cedar ID when the annotation is blank |
+| Bundle | main only | [#17](https://github.com/treetop-policy-engine/treetop-bundle/pull/17) | [`ce41b1b6ab2a`](https://github.com/treetop-policy-engine/treetop-bundle/commit/ce41b1b6ab2a3f8dc73419e1754068c3d8b564b2) | Require nonblank policy IDs in sources and archives |
+| Bundle Action | main only | [#24](https://github.com/treetop-policy-engine/treetop-bundle-action/pull/24) | [`0666992dc08d`](https://github.com/treetop-policy-engine/treetop-bundle-action/commit/0666992dc08d04fbd42753730c2c6638ae23d483) | Bound CLI output buffering and escape job summaries |
+| Rust SDK | main only | [#28](https://github.com/treetop-policy-engine/treetop-client/pull/28) | [`175242c61dfb`](https://github.com/treetop-policy-engine/treetop-client/commit/175242c61dfb47af3f1667c3aa39df17a3270c5e) | Reject ambiguous upload credentials and add validated string parsing |
+| Go SDK | main only | [#13](https://github.com/treetop-policy-engine/treetop-client-go/pull/13) | [`cfbffe4ff92d`](https://github.com/treetop-policy-engine/treetop-client-go/commit/cfbffe4ff92d849043dc1484abd04bbe005c05c3) | Reject ambiguous upload credentials and blank decision metadata |
+| Python SDK | main only | [#31](https://github.com/treetop-policy-engine/treetop-client-python/pull/31) | [`6148e149de47`](https://github.com/treetop-policy-engine/treetop-client-python/commit/6148e149de4799f917bbf5eac605f2797d422243) | Validate user paths, explicit upload tokens and decision metadata |
+| CLI | main only | [#29](https://github.com/treetop-policy-engine/treetop-cli/pull/29) | [`2319aeb9c9f1`](https://github.com/treetop-policy-engine/treetop-cli/commit/2319aeb9c9f12246d9b47917b59bd688682fed7e) | Check upload tokens before reading files or sending requests |
+| Workbench | main only | [#13](https://github.com/treetop-policy-engine/treetop-frontend/pull/13) | [`be033fdbf67e`](https://github.com/treetop-policy-engine/treetop-frontend/commit/be033fdbf67ed8724b8a8c2f71e45cbd02230111) | Reject empty and dot segments before policy queries |
+
+REST 0.6.0 keeps Core 0.5.0, Bundle 0.6.0 and Cedar 4.15.0. The server ships
+as Linux x86-64 and ARM64 musl binaries and a Linux AMD64 container. Pin the
+verified release image by digest.
+
+```text
+ghcr.io/treetop-policy-engine/treetop-rest@sha256:7e12a92cd6ac539541b164b08103e9faf28ee9c6aa3675b81dab7f957a777909
+```
+
+The Go, Python and Rust SDK suites passed against that image on loopback.
+The Rust test harness expected REST 0.6.0 and Core 0.5.0. The repositories
+retain their existing CI pins.
+
 ## December 2026 security updates
 
 Follow the [migration guide](MIGRATION.md#december-2026-security-updates)
