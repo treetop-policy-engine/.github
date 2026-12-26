@@ -1,5 +1,45 @@
 # Treetop migration guide
 
+## REST 0.6.0 and the project review
+
+### Deploy the server fix
+
+1. Configure clients and gateways to refuse access on HTTP 503. Wait for
+   `/readyz` to return 200 before sending authorization traffic. A live
+   process can still be waiting for policy, label, schema or bundle data.
+   Handle `ServiceError::SourcesNotReady` in exhaustive Rust matches.
+2. Send exactly one `X-Upload-Token` on each upload. If a proxy sets it,
+   replace any incoming copies. Duplicate values return HTTP 403. Serve a
+   complete HTTP 200 archive to unconditional bundle requests.
+3. Deploy [REST 0.6.0](DEPENDENCIES.md#rest-060-and-the-project-review).
+   Keep existing REST 0.5.0 archives built with Bundle CLI 0.6.0, Core 0.5.0
+   and Cedar 4.15.0. For earlier generator versions, rebuild from source and
+   re-sign. No format or decision JSON changes are required.
+4. Confirm `/readyz` and test both an expected Allow and an expected Deny.
+   Before all configured sources load, both detail levels return 503 with
+   `sources_not_ready` and no decisions. Later refresh failures preserve
+   the last valid state. Monitor refresh errors separately from readiness.
+
+### Prepare for the changes on main
+
+These changes are available from the [reviewed commits](DEPENDENCIES.md#rest-060-and-the-project-review)
+in the other eight projects. The server release retains its published dependencies.
+
+- Give each policy a unique, nonblank `@id`. Core falls back to a Cedar ID
+  for blank annotations. Generated IDs can change when policies move.
+  Bundle now rejects such IDs in sources and archives. Rebuild and re-sign
+  any changed archive. Correct blank IDs before adopting stricter clients.
+- For the Rust and Go SDKs and CLI, use printable ASCII upload tokens
+  without surrounding whitespace. Remove file terminators. In Python, omit
+  the token or pass `None` to send no upload credential.
+- Supply nonblank policy and schema hashes, brief Allow IDs and detailed
+  permit Cedar IDs in servers and fixtures for Go and Python. Brief Deny
+  IDs must be empty. Treat failed response validation as a refusal.
+- Use a nonempty user ID other than `.` and `..` for Python and Workbench
+  policy lookups. Use the dedicated full download operation for all policies.
+- Bundle Action escapes markup in summaries and bounds each output stream
+  at 16 MiB. Read `diagnostics-json` for the original structured text.
+
 ## December 2026 security updates
 
 1. Upgrade the CLI to 0.3.2. Treat correlation IDs as opaque UUIDs. Check log access
