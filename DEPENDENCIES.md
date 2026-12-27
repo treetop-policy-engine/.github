@@ -1,5 +1,62 @@
 # Coordinated releases
 
+## REST 0.7.0 metric limits
+
+The [migration guide](MIGRATION.md#rest-070-metric-limits) covers dashboards,
+rollout and stricter inputs. Only REST has a new release in this review.
+The remaining rows identify changes without a new versioned release.
+The CLI also publishes a rolling `main-latest` build after successful main
+checks. Pin the commit for a reproducible source build.
+
+| Project | Availability | Review | Commit | What changed |
+| --- | --- | --- | --- | --- |
+| REST | [0.7.0](https://github.com/treetop-policy-engine/treetop-rest/releases/tag/v0.7.0) | [#135](https://github.com/treetop-policy-engine/treetop-rest/pull/135), [#136](https://github.com/treetop-policy-engine/treetop-rest/pull/136) | [`c21f48937198`](https://github.com/treetop-policy-engine/treetop-rest/commit/c21f489371980b5b2d4d56c44dbfc538e9fb8237) | Bound request metrics and restrict sensitive log fields |
+| Core | main only | [#103](https://github.com/treetop-policy-engine/treetop-core/pull/103), [#104](https://github.com/treetop-policy-engine/treetop-core/pull/104) | [`0e1fd00ba1ff`](https://github.com/treetop-policy-engine/treetop-core/commit/0e1fd00ba1ffe198bd2bcb5617cc8554dd0a32ce) | Check multi-range operands and speed up policy listing and loading |
+| Bundle | main only | [#18](https://github.com/treetop-policy-engine/treetop-bundle/pull/18), [#19](https://github.com/treetop-policy-engine/treetop-bundle/pull/19) | [`d7a9aea04294`](https://github.com/treetop-policy-engine/treetop-bundle/commit/d7a9aea04294a4d70acd5e24c6927150ddbb9086) | Check namespace ownership, imports and store placement in sources and archives |
+| Bundle Action | main only | [#25](https://github.com/treetop-policy-engine/treetop-bundle-action/pull/25) | [`f85c7599adff`](https://github.com/treetop-policy-engine/treetop-bundle-action/commit/f85c7599adff1c7e77368226ebb3d5b281b77d33) | Require a final CLI result and withhold invalid outputs |
+| Rust SDK | main only | [#29](https://github.com/treetop-policy-engine/treetop-client/pull/29) | [`f3a295386d81`](https://github.com/treetop-policy-engine/treetop-client/commit/f3a295386d810666ddf8f654245c4b792b75e3da) | Validate each outcome during decoding without buffering the flattened item |
+| Go SDK | main only | [#14](https://github.com/treetop-policy-engine/treetop-client-go/pull/14) | [`425143063539`](https://github.com/treetop-policy-engine/treetop-client-go/commit/425143063539927d1757ff522f78b686cd8e66ef) | Reject null and duplicate outcomes and avoid decoding items twice |
+| Python SDK | main only | [#32](https://github.com/treetop-policy-engine/treetop-client-python/pull/32) | [`bfe90c459845`](https://github.com/treetop-policy-engine/treetop-client-python/commit/bfe90c459845f5945ed3274c1e657f16a6cee564) | Reject contradictory results and check counts before constructing decisions |
+| CLI | main only | [#30](https://github.com/treetop-policy-engine/treetop-cli/pull/30) | [`e4d5ce7048fc`](https://github.com/treetop-policy-engine/treetop-cli/commit/e4d5ce7048fccc6968a47d129b4948446a2c51c6) | Bound matrix expansion and separate timing from JSON output |
+| Workbench | main only | [#14](https://github.com/treetop-policy-engine/treetop-frontend/pull/14) | [`3f038730754b`](https://github.com/treetop-policy-engine/treetop-frontend/commit/3f038730754bb87880b5b049531c88a3ee62868d) | Keep credentials out of public profiles and batch diagnostics |
+
+REST 0.7.0 ships Linux x86-64 and ARM64 musl archives and a Linux AMD64
+container. Pin the verified image by digest.
+
+```text
+ghcr.io/treetop-policy-engine/treetop-rest@sha256:50ab6c8ec738d564b259394fb2eeb10416dc2b6b00dc1f822ea809e8da61052e
+```
+
+The Go, Python and Rust SDK suites passed against that image on loopback.
+These runs used the reviewed SDK sources and adjusted server version
+expectations in isolated test copies or environment variables. The SDK
+repositories keep their own CI pins.
+
+### Measured performance
+
+- On the REST CI fixtures, tracing middleware used 7.38% fewer instructions.
+  Authorization with metrics for 128 items used 0.07% more. Neither result
+  predicts end-to-end latency on a particular deployment.
+- Bundle's stricter validation initially cost 7.37% more instructions.
+  Reading both annotations in one pass then reduced the validation count
+  by 12.36% from that intermediate result. It finished below the original
+  baseline with all placement checks enabled.
+- In a local Core Criterion run, listing 10,000 policies with no matches
+  went from 621 to 241 microseconds with default features. The same listing
+  with observability went from 652 to 242 microseconds. These figures
+  measure candidate listing, which does not authorize a request.
+
+### Dependency order for the remaining changes
+
+1. Release Core before updating Bundle. Bundle still pins Core 0.5.0, which
+   can miss cross-store references to explicitly imported modules inside
+   multi-range conditions. Keep ordinary modules independent.
+2. Update and release Bundle before changing the Bundle Action CLI pin or
+   upgrading REST. REST 0.7.0 uses Core 0.5.0, Bundle 0.6.0 and Cedar 4.15.0.
+   Its release does not include either project’s new source checks.
+3. Release the Rust SDK before updating the CLI from SDK 0.2.2.
+   Go, Python and Workbench can be updated independently.
+
 ## REST 0.6.0 and the project review
 
 The [migration guide](MIGRATION.md#rest-060-and-the-project-review) covers the

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-27
+
+- Document the [REST 0.7.0 release and project review](DEPENDENCIES.md#rest-070-metric-limits).
+  The server bounds retained HTTP and action metrics. Update dashboards
+  before rollout using the [migration guide](MIGRATION.md#rest-070-metric-limits).
+- Record the reviewed commits in the other eight software repositories,
+  their dependency order and migration steps. Keep the public profile and catalog aligned.
+- Stop retaining checkout credentials while running documentation checks.
+
 ## 2026-12-26
 
 - Document [REST 0.6.0 and the project review](DEPENDENCIES.md#rest-060-and-the-project-review).
