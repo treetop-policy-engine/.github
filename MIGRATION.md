@@ -1,5 +1,58 @@
 # Treetop migration guide
 
+## REST 0.7.0 metric limits
+
+### Roll out the server
+
+1. Remove `client_ip` filters and groupings on `http_requests_total`.
+   For a rolling upgrade, combine the old and new rates with
+   `sum without (client_ip) (rate(http_requests_total[5m]))`.
+   For per-client investigations, use protected logs. Join events by
+   request ID. The request start event omits the path, and completion
+   records the route template or `unmatched`.
+2. Include `method="OTHER"` and `action="__other__"` in totals and alerts.
+   Each process retains the first 256 distinct Cedar action UIDs that
+   fit within 256 UTF-8 bytes each, including representation quotes.
+   Oversized and additional UIDs share the overflow series until restart.
+   Individual names cannot be recovered from that aggregate. Keep a small,
+   stable action vocabulary and restrict requests at the ingress.
+3. For Rust integrations, remove the IP argument from `HttpMetrics::observe`
+   and supply a registered route template or `unmatched`. The REST decision
+   format and client-IP admission controls are unchanged.
+4. Deploy [REST 0.7.0](DEPENDENCIES.md#rest-070-metric-limits).
+   Keep compatible archives. If upgrading from before 0.6.0, also follow
+   the [readiness and upload changes](#rest-060-and-the-project-review).
+   Check readiness, expected Allow and Deny responses, and aggregate
+   request rates as each instance joins the fleet.
+
+### Adopt the reviewed source changes
+
+These changes are available at the [pinned commits](DEPENDENCIES.md#rest-070-metric-limits).
+They have separate release schedules.
+
+- **Core and Bundle**. Check the receiver and every argument of multi-range
+  `isInRange` conditions. Split local cross-store rules. Use global placement
+  only for rules intended to run in every store. Keep module roots disjoint,
+  declare applicable imports and remove store annotations that conflict
+  with the manifest. Rebuild affected bundles and re-sign them.
+- **Bundle Action**. Custom wrappers must finish stdout with a complete JSON
+  result on its own line. Send subsequent progress to stderr. Fix errors and
+  denied warnings before using build outputs. Read `diagnostics-json` for
+  failure details.
+- **Rust, Go and Python SDKs**. Send only `result` on success or only a string
+  `error` on failure. Omit the opposite key, even when null. Correct mocks,
+  proxies and fixtures. Handle Python `ValueError` on invalid direct model
+  construction. Refuse access on any failed or malformed result.
+- **CLI**. Split matrices into at most 1,024 checks or the server limit,
+  whichever is lower. Use one group list per principal, one argument per
+  resource key and nonempty alternatives. Use the returned IDs verbatim.
+  Parse JSON stdout without a preview and collect timing on stderr. Rust
+  callers of `expand_matrix` must now handle a `Result`.
+- **Workbench**. Recreate invalid profiles with root-relative paths or
+  HTTP(S) URLs without credentials, query or fragment. Supply only `name`,
+  `url` and optional `id` per profile. Keep tokens separate and on one
+  line. Rotate previously embedded credentials, then rebuild or restart.
+
 ## REST 0.6.0 and the project review
 
 ### Deploy the server fix

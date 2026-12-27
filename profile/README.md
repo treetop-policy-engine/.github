@@ -25,19 +25,20 @@ updates, published artifacts, and upgrade order.
 
 ## Current coordinated releases
 
-Upgrade to [REST 0.6.0](https://github.com/treetop-policy-engine/treetop-rest/releases/tag/v0.6.0)
-to prevent early decisions while remote policies, labels, schemas or bundles
-are loading. Route traffic after `/readyz` succeeds. Refuse access on HTTP 503
-or any failed evaluation. Send exactly one upload token per upload.
+Upgrade to [REST 0.7.0](https://github.com/treetop-policy-engine/treetop-rest/releases/tag/v0.7.0)
+to limit memory retained by request metrics. Remove `client_ip` selectors
+and include the `OTHER` method and `__other__` action in dashboards.
+Continue to wait for `/readyz`, refuse access on HTTP 503 or failed
+evaluations and send exactly one upload token per upload.
 
-REST 0.6.0 keeps the Core 0.5.0, Bundle 0.6.0 and Cedar 4.15.0 versions used by
-REST 0.5.0. Keep compatible signed archives. Rebuild older archives with
-Bundle CLI 0.6.0 or Bundle Action v6 and re-sign them.
+REST 0.7.0 keeps Core 0.5.0, Bundle 0.6.0 and Cedar 4.15.0. Keep compatible
+REST 0.5.0 and 0.6.0 archives. Rebuild older archives with Bundle CLI 0.6.0
+or Bundle Action v6 and re-sign them.
 
-Upgrade to CLI 0.3.2 and Python SDK 0.2.0 for upload credential protection.
+Use CLI 0.3.2 and Python SDK 0.2.0 for upload credential protection.
 Rotate tokens exposed through earlier command logs, history or untrusted HTTP.
-The latest policy ID, credential, lookup path and Action summary changes
-are available on `main` in the other projects. See the
+The additional policy, client, CLI, Workbench and Action checks are available
+from reviewed source commits. See the
 [release downloads, immutable pins, and migration notes](../DEPENDENCIES.md).
 
 ## Projects
